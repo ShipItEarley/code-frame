@@ -10,30 +10,13 @@ A reusable, local-first workflow framework for AI-assisted software engineering.
 
 ## How to use it
 
-### Drop into an existing repo
+Copy these three things into your target repo:
 
-From the root of your target repo:
+- `.claude/`
+- `context/`
+- `CLAUDE.md`
 
-```bash
-# Pull just the framework files — no git history, no README
-curl -L https://github.com/ShipItEarley/code-frame/archive/refs/heads/main.tar.gz \
-  | tar -xz --strip-components=1 \
-      code-frame-main/.claude \
-      code-frame-main/context \
-      code-frame-main/CLAUDE.md
-```
-
-That gives you `.claude/`, `context/`, and `CLAUDE.md` alongside your existing code. Commit them as part of your repo.
-
-### Start a new project from the template
-
-```bash
-git clone https://github.com/ShipItEarley/code-frame.git my-new-project
-cd my-new-project
-rm -rf .git && git init
-```
-
-### Then, in either case
+Then:
 
 1. **Initialize `CLAUDE.md`** — run `/frame-init` to auto-detect your stack and fill in `## Project Commands` and `## Coding Standards`, or edit those two sections by hand.
 2. **Start working**:
