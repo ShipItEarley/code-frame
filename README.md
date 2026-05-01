@@ -8,18 +8,35 @@ A reusable, local-first workflow framework for AI-assisted software engineering.
 - Test-first implementation discipline
 - A retrospective loop that evolves the framework as you use it
 
-## How to use it for a new project
+## How to use it
 
-1. **Clone**:
-   ```bash
-   git clone <code-frame-repo> my-new-project
-   cd my-new-project
-   rm -rf .git && git init
-   ```
-2. **Edit `CLAUDE.md`**:
-   - Fill in `## Project Commands` with your real test/build/lint/typecheck/dev commands
-   - Fill in `## Coding Standards` with your stack-specific conventions
-3. **Start working**:
+### Drop into an existing repo
+
+From the root of your target repo:
+
+```bash
+# Pull just the framework files — no git history, no README
+curl -L https://github.com/ShipItEarley/code-frame/archive/refs/heads/main.tar.gz \
+  | tar -xz --strip-components=1 \
+      code-frame-main/.claude \
+      code-frame-main/context \
+      code-frame-main/CLAUDE.md
+```
+
+That gives you `.claude/`, `context/`, and `CLAUDE.md` alongside your existing code. Commit them as part of your repo.
+
+### Start a new project from the template
+
+```bash
+git clone https://github.com/ShipItEarley/code-frame.git my-new-project
+cd my-new-project
+rm -rf .git && git init
+```
+
+### Then, in either case
+
+1. **Initialize `CLAUDE.md`** — run `/frame-init` to auto-detect your stack and fill in `## Project Commands` and `## Coding Standards`, or edit those two sections by hand.
+2. **Start working**:
    ```
    /grill-me     ← stress-test a rough idea
    /to-prd       ← write a PRD locally
@@ -31,13 +48,14 @@ A reusable, local-first workflow framework for AI-assisted software engineering.
 
 ## The skill stack
 
-| Skill         | Purpose                                                                |
-|---------------|------------------------------------------------------------------------|
-| `/grill-me`   | Interview relentlessly to clarify a plan or design                     |
-| `/to-prd`     | Synthesize conversation context into a local PRD file                  |
-| `/to-issues`  | Decompose a PRD into a local epic + tracer-bullet issue files          |
-| `/feature`    | Run one issue end-to-end (load · validate · start · test · review · explain · complete · sync-github · retro) |
-| `/tdd`        | Test-first discipline (auto-referenced inside `/feature start`)        |
+| Skill          | Purpose                                                                |
+|----------------|------------------------------------------------------------------------|
+| `/frame-init`  | Auto-fill `CLAUDE.md` (Project Commands + Coding Standards) from the detected stack |
+| `/grill-me`    | Interview relentlessly to clarify a plan or design                     |
+| `/to-prd`      | Synthesize conversation context into a local PRD file                  |
+| `/to-issues`   | Decompose a PRD into a local epic + tracer-bullet issue files          |
+| `/feature`     | Run one issue end-to-end (load · validate · start · test · review · explain · complete · sync-github · retro) |
+| `/tdd`         | Test-first discipline (auto-referenced inside `/feature start`)        |
 
 ## The folder layout
 
