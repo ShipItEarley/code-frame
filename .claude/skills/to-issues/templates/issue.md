@@ -42,6 +42,13 @@ What this issue should NOT touch.
 - **External Services**:
 - **Docs**:
 
+## Agent Readiness
+
+- **Risk Class**: low | medium | high
+- **Allowed Side Effects**: dependencies, migrations, network calls, external services
+- **Autonomous QA Expectations**: browser/API/manual evidence requirements
+- **Partial Completion Policy**: criteria that may ship separately if this issue is too large
+
 ## Implementation Notes
 
 Expected approach. Existing patterns to follow. Files likely to inspect.

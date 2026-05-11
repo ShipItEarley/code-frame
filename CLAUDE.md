@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This project uses the **code-frame** workflow. Skills live in `.claude/skills/`. Working file: `@context/current-feature.md`. History: `@context/history/history.md`.
+This project uses the **code-frame** workflow. Skills live in `.claude/skills/`. Working file: `@context/current-feature.md`. Agent run pointer: `@context/current-agent-run.md`. History: `@context/history/history.md`.
 
 ## Project Commands
 
@@ -17,9 +17,12 @@ Edit these per project. Skills read from this section — never hardcode command
 
 ## Workflow
 
-Pipeline: `/grill-me` → `/to-prd` → `/to-issues` → `/feature load` → `/feature start` → `/feature test` → `/feature review` → `/feature explain` → `/feature complete` → `/feature sync-github` → `/feature retro` (opt-in).
+Manual pipeline: `/grill-me` → `/to-prd` → `/to-issues` → `/feature load` → `/feature start` → `/feature test` → `/feature review` → `/feature explain` → `/feature complete` → `/feature sync-github` → `/feature retro` (opt-in).
+
+Autonomous supervised pipeline: `/grill-me` → `/to-prd` → `/to-issues` → `/agent-feature run <issue-slug-or-path>` → explicit chat approval to ship.
 
 - Local-first: PRDs/epics/issues live under `/context/`. GitHub is mirrored from local during the workflow, never the source of truth.
+- `/agent-feature` only accepts prepared local issues from `/context/issues/`, writes durable evidence under `/context/agent-runs/`, and stops before commits or shipping until explicit chat approval.
 - Manual `/clear` between phases (after PRD, after epic decomposition, between features).
 - `/feature start` enters the TDD slice loop and writes checkpoints between slices — `/clear` and re-run `/feature start` to resume.
 
